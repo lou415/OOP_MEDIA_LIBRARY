@@ -9,3 +9,12 @@ class Library():
         # this is recommended for clarity and modular design.
         # let the cli do the printing and what not. 
         return [item.show_info() for item in self.library_list]
+    def find_by_title(self, text):
+        text = text.lower()
+        result = []
+        # loop through all the items
+        for item in self.library_list:
+            if text in item.title.lower():
+                result.append(item.show_info())
+                
+        return result
