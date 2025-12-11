@@ -17,4 +17,4 @@ class Library():
             if text in item.title.lower():
                 result.append(item.show_info())
                 
-        return result
+        return result 
