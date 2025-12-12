@@ -35,7 +35,25 @@ while(not exit):
                 else:
                     rating = int(rating_input)
                     
-                new_book = Book(title=title, release_year=release_year)
+                author = input("Author: ")
+                
+                num_pages_input = input("Number of pages, or press Enter to skip: ")
+                if num_pages_input == "":
+                    num_pages = None
+                else:
+                    num_pages = int(num_pages_input)
+                
+                color_input = input("Color, or press Enter to skip: ")
+                if color_input == "":
+                    color = None
+                else:
+                    color = color_input
+                    
+                publisher = input("Publisher: ")
+                
+                genre = input("Genre: ")
+                
+                new_book = Book(title=title, release_year=release_year, author=author, num_pages=num_pages, color=color, publisher=publisher, genre=genre)
                 new_book.update_status(status)
                 new_book.update_rating(rating)
             
