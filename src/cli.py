@@ -36,27 +36,44 @@ while(not exit):
                     rating = int(rating_input)
                     
                 author = input("Author: ")
-                
-                num_pages_input = input("Number of pages, or press Enter to skip: ")
-                if num_pages_input == "":
-                    num_pages = None
+
+                pages_input = input("Number of pages (press Enter to skip): ")
+                if pages_input == "":
+                    number_of_pages = None
                 else:
-                    num_pages = int(num_pages_input)
-                
-                color_input = input("Color, or press Enter to skip: ")
+                    number_of_pages = int(pages_input)
+
+                color_input = input("Color (press Enter to skip): ")
                 if color_input == "":
                     color = None
                 else:
                     color = color_input
-                    
-                publisher = input("Publisher: ")
-                
-                genre = input("Genre: ")
-                
-                new_book = Book(title=title, release_year=release_year, author=author, num_pages=num_pages, color=color, publisher=publisher, genre=genre)
+
+                publisher_input = input("Publisher (press Enter to skip): ")
+                if publisher_input == "":
+                    publisher = None
+                else:
+                    publisher = publisher_input
+
+                genre_input = input("Genre (press Enter to skip): ")
+                if genre_input == "":
+                    genre = None
+                else:
+                    genre = genre_input
+
+                new_book = Book(
+                    title=title,
+                    release_year=release_year,
+                    author=author,
+                    publisher=publisher,
+                    color=color,
+                    num_pages=number_of_pages,
+                    genre=genre
+                )
+
                 new_book.update_status(status)
                 new_book.update_rating(rating)
-            
+
                 media_library.add_item(new_book)
                 print("Book added to your library!")
         case "2":
