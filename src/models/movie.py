@@ -11,7 +11,7 @@ class Movie(MediaItem):
         self.genre = genre
         self.runtime = runtime
         self.rtScore = rtScore  
-        self.screenwritters = screenwriters 
+        self.screenwriters = screenwriters 
         
     def movie_info(self):
         movie_information = super().show_info()
@@ -23,6 +23,6 @@ class Movie(MediaItem):
             f"Genre: {self.genre}, "
             f"Runtime: {self.runtime} mins, "
             f"Rotten Tomatoes: {self.rtScore}, "
-            f"Screenwriters: {self.screenwritters}"
+            f"Screenwriters: {self.screenwriters}"
         )
         

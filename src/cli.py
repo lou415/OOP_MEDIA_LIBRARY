@@ -1,145 +1,163 @@
 from library import Library
 from models.book import Book
 from models.movie import Movie
+
+# ==================== HELPER FUNCTIONS ====================
+
+def get_optional_int(prompt):
+    """Get an optional integer input from user with error handling."""
+    while True:
+        value = input(prompt)
+        if value == "":
+            return None
+        try:
+            return int(value)
+        except ValueError:
+            print("Invalid input. Please enter a number or press Enter to skip.")
+
+def get_required_int(prompt):
+    """Get a required integer input from user with error handling."""
+    while True:
+        value = input(prompt)
+        try:
+            return int(value)
+        except ValueError:
+            print("Invalid input. Please enter a valid number.")
+
+def get_optional_string(prompt):
+    """Get an optional string input from user."""
+    value = input(prompt)
+    return value if value else None
+
+def get_valid_status():
+    """Get a valid status from user with validation."""
+    valid_statuses = ['planned', 'in progress', 'completed']
+    print(f"Valid status options: {', '.join(valid_statuses)}")
+
+    while True:
+        status = input("Status: ").lower()
+        if status in valid_statuses:
+            return status
+        print(f"Invalid status. Please choose from: {', '.join(valid_statuses)}")
+
+def get_rating():
+    """Get a valid rating (1-5) from user with validation."""
+    while True:
+        rating_input = input("Rating (1-5) or press Enter to skip: ")
+        if rating_input == "":
+            return None
+        try:
+            rating = int(rating_input)
+            if 1 <= rating <= 5:
+                return rating
+            print("Rating must be between 1 and 5.")
+        except ValueError:
+            print("Invalid input. Please enter a number between 1 and 5.")
+
+def add_book_to_library(media_library):
+    """Handle the process of adding a book to the library."""
+    try:
+        title = input("Title: ")
+        release_year = get_required_int("Release year: ")
+        status = get_valid_status()
+        rating = get_rating()
+        author = input("Author: ")
+        number_of_pages = get_optional_int("Number of pages (press Enter to skip): ")
+        color = get_optional_string("Color (press Enter to skip): ")
+        publisher = get_optional_string("Publisher (press Enter to skip): ")
+        genre = get_optional_string("Genre (press Enter to skip): ")
+
+        new_book = Book(
+            title=title,
+            release_year=release_year,
+            author=author,
+            publisher=publisher,
+            color=color,
+            num_pages=number_of_pages,
+            genre=genre
+        )
+
+        new_book.update_status(status)
+        new_book.update_rating(rating)
+
+        media_library.add_item(new_book)
+        print("Book added to your library!")
+    except KeyboardInterrupt:
+        print("\nBook creation cancelled.")
+
+def add_movie_to_library(media_library):
+    """Handle the process of adding a movie to the library."""
+    try:
+        title = input("Title: ")
+        release_year = get_required_int("Release year: ")
+        status = get_valid_status()
+        rating = get_rating()
+        director = input("Director: ")
+        cinematographer = input("Cinematographer: ")
+        producer = input("Producer: ")
+        genre = input("Genre: ")
+        runtime = get_optional_int("Runtime (minutes) (press Enter to skip): ")
+        rtScore = get_optional_int("Rotten Tomatoes score (press Enter to skip): ")
+        screenwriters = input("Screenwriter(s): ")
+
+        new_movie = Movie(
+            title=title,
+            release_year=release_year,
+            status=status,
+            rating=rating,
+            director=director,
+            cinematographer=cinematographer,
+            producer=producer,
+            genre=genre,
+            runtime=runtime,
+            rtScore=rtScore,
+            screenwriters=screenwriters
+        )
+
+        new_movie.update_rating(rating)
+        new_movie.update_status(status)
+
+        media_library.add_item(new_movie)
+        print("Movie added to your media library!")
+    except KeyboardInterrupt:
+        print("\nMovie creation cancelled.")
+
+# ==================== MAIN PROGRAM ====================
+
 media_library = Library()
 
-exit = False
-while(not exit):
+running = True
+while running:
     print("*** WELCOME TO YOUR MEDIA LIBRARY***")
     print("1. Add new item")
     print("2. List all items")
     print("3. Search items by title")
     print("4. Exit")
-    
+
     user_input = input("What's your choice (1-4)? ")
-    # update with a match case statement for better readability
+
     match user_input:
         case "1":
-            valid_items = ["Book", "Movie", "Video Game"]
             print("What type of item would you like to add?")
             print("1. Book")
             print("2. Movie")
             print("3. Video Game")
-            item_choice = input("Choose and option (1-3): ")
-            
+            item_choice = input("Choose an option (1-3): ")
+
             if item_choice == "1":
-                title = input("Title: ")
-                release_year_input = input("Release year: ")
-                release_year = int(release_year_input)
-                
-                print("Here are the valid status': planned, in progress, or completed")
-                status = input("Status: ")
-                
-                rating_input = input("Rate book 1-5, or leave blank by pressing Enter: ")
-                if rating_input == "":
-                    rating = None
-                else:
-                    rating = int(rating_input)
-                    
-                author = input("Author: ")
-
-                pages_input = input("Number of pages (press Enter to skip): ")
-                if pages_input == "":
-                    number_of_pages = None
-                else:
-                    number_of_pages = int(pages_input)
-
-                color_input = input("Color (press Enter to skip): ")
-                if color_input == "":
-                    color = None
-                else:
-                    color = color_input
-
-                publisher_input = input("Publisher (press Enter to skip): ")
-                if publisher_input == "":
-                    publisher = None
-                else:
-                    publisher = publisher_input
-
-                genre_input = input("Genre (press Enter to skip): ")
-                if genre_input == "":
-                    genre = None
-                else:
-                    genre = genre_input
-
-                new_book = Book(
-                    title=title,
-                    release_year=release_year,
-                    author=author,
-                    publisher=publisher,
-                    color=color,
-                    num_pages=number_of_pages,
-                    genre=genre
-                )
-
-                new_book.update_status(status)
-                new_book.update_rating(rating)
-
-                media_library.add_item(new_book)
-                print("Book added to your library!")
-                
-# -------------------------MOVIE MEDIA ITEM----------------------------------------------------------------------- 
-
+                add_book_to_library(media_library)
             elif item_choice == "2":
-                title = input("Title: ")
-                release_year_input_movie = input("Release year: ")
-                release_year_movie = int(release_year_input_movie)
-                
-                print("Here are the valid status': planned, in progress, completed")
-                status = input("Status: ")
-                
-                movie_rating_input = input("Movie rating (1-5) (press Enter to skip): ")
-                if movie_rating_input == "":
-                    movie_rating = None
-                else:
-                    movie_rating = int(movie_rating_input)
-                    
-                director = input("Director: ")
-                
-                cinematographer = input("Cinematographer: ")
-                
-                producer = input("Producer: ")
-                
-                movie_genre = input("Movie genre: ")
-                
-                runtime_input = input("Runtime: ")
-                if runtime_input == "":
-                    runtime = None
-                else:
-                    runtime = int(runtime_input)
-                    
-                rtScore_input = input("Rotten Tomato score: ")
-                if rtScore_input == "":
-                    rtScore = None
-                else:
-                    rtScore = int(rtScore_input)
-                    
-                screenwriters = input("Screenwriter(s): ")
-                
-                new_movie = Movie(
-                    title=title,
-                    release_year=release_year_movie,
-                    status=status,
-                    rating=movie_rating,
-                    director=director,
-                    cinematographer=cinematographer,
-                    producer=producer,
-                    genre=movie_genre,
-                    runtime=runtime,
-                    rtScore=rtScore,
-                    screenwriters=screenwriters
-                )
-                
-                new_movie.update_rating(movie_rating)
-                new_movie.update_status(status)
-                
-                media_library.add_item(new_movie)
-                print("Movie added to your media library!")
+                add_movie_to_library(media_library)
+            else:
+                print("Video Game option not yet implemented.")
+
         case "2":
             for item in media_library.list_items():
                 print(item)
+
         case "3":
             pass
+
         case "4":
-            exit = True
+            running = False
             print("*** YOU HAVE EXITED THE PROGRAM ***")
