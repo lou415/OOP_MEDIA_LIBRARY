@@ -1,5 +1,6 @@
 from library import Library
 from models.book import Book
+from models.movie import Movie
 media_library = Library()
 
 exit = False
@@ -76,6 +77,64 @@ while(not exit):
 
                 media_library.add_item(new_book)
                 print("Book added to your library!")
+                
+# -------------------------MOVIE MEDIA ITEM----------------------------------------------------------------------- 
+
+            elif item_choice == "2":
+                title = input("Title: ")
+                release_year_input_movie = input("Release year: ")
+                release_year_movie = int(release_year_input_movie)
+                
+                print("Here are the valid status': planned, in progress, completed")
+                status = input("Status: ")
+                
+                movie_rating_input = input("Movie rating (1-5) (press Enter to skip): ")
+                if movie_rating_input == "":
+                    movie_rating = None
+                else:
+                    movie_rating = int(movie_rating_input)
+                    
+                director = input("Director: ")
+                
+                cinematographer = input("Cinematographer: ")
+                
+                producer = input("Producer: ")
+                
+                movie_genre = input("Movie genre: ")
+                
+                runtime_input = input("Runtime: ")
+                if runtime_input == "":
+                    runtime = None
+                else:
+                    runtime = int(runtime_input)
+                    
+                rtScore_input = input("Rotten Tomato score: ")
+                if rtScore_input == "":
+                    rtScore = None
+                else:
+                    rtScore = int(rtScore_input)
+                    
+                screenwriters = input("Screenwriter(s): ")
+                
+                new_movie = Movie(
+                    title=title,
+                    release_year=release_year_movie,
+                    status=status,
+                    rating=movie_rating,
+                    director=director,
+                    cinematographer=cinematographer,
+                    producer=producer,
+                    genre=movie_genre,
+                    runtime=runtime,
+                    rtScore=rtScore,
+                    screenwriters=screenwriters
+                )
+                
+                new_movie.update_rating(movie_rating)
+                new_movie.update_status(status)
+                
+                media_library.add_item(new_movie)
+                print("Movie added to your media library!")
         case "2":
             for item in media_library.list_items():
                 print(item)
