@@ -1,4 +1,4 @@
-from media_item import MediaItem
+from models.media_item import MediaItem
 
 class Game(MediaItem):
     def __init__(self, title, release_year, dev = None, 

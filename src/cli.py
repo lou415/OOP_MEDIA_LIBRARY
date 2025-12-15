@@ -1,4 +1,5 @@
 from library import Library
+from models.media_item import MediaItem
 from models.book import Book
 from models.movie import Movie
 from models.video_game import Game
