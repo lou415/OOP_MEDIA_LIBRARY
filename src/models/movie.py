@@ -13,7 +13,7 @@ class Movie(MediaItem):
         self.rtScore = rtScore  
         self.screenwriters = screenwriters 
         
-    def movie_info(self):
+    def show_info(self):
         movie_information = super().show_info()
         return(
             f"{movie_information} | "

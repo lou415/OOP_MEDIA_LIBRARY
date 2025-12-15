@@ -12,7 +12,7 @@ class Game(MediaItem):
         self.platform = platform
         self.price = price
         
-    def game_info(self):
+    def show_info(self):
         game_information = super().show_info()
         return(
             f"{game_information} | "
