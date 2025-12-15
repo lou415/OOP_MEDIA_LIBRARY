@@ -1,10 +1,9 @@
 from models.media_item import MediaItem
 
 class Movie(MediaItem):
-    def __init__(self, title, release_year, status="planned", 
-                 rating=None, director = None, cinematographer = None, producer = None, genre = None, 
+    def __init__(self, title, release_year, director = None, cinematographer = None, producer = None, genre = None, 
                  runtime = None, rtScore = None, screenwriters = None):
-        super().__init__(title, release_year, status, rating)
+        super().__init__(title, release_year)
         self.director = director
         self.cinematographer = cinematographer
         self.producer = producer

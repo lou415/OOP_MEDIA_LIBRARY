@@ -1,9 +1,9 @@
 from media_item import MediaItem
 
 class Game(MediaItem):
-    def __init__(self, title, release_year, status="planned", rating=None, dev = None, 
+    def __init__(self, title, release_year, dev = None, 
                  publisher = None, genre = None, ESRBrating = None, engine = None, platform = None, price = None):
-        super().__init__(title, release_year, status, rating)
+        super().__init__(title, release_year)
         self.dev = dev
         self.publisher = publisher
         self.genre = genre

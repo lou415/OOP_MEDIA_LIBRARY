@@ -1,6 +1,7 @@
 from library import Library
 from models.book import Book
 from models.movie import Movie
+from models.video_game import Game
 
 # ==================== HELPER FUNCTIONS ====================
 
@@ -103,8 +104,6 @@ def add_movie_to_library(media_library):
         new_movie = Movie(
             title=title,
             release_year=release_year,
-            status=status,
-            rating=rating,
             director=director,
             cinematographer=cinematographer,
             producer=producer,
@@ -121,6 +120,41 @@ def add_movie_to_library(media_library):
         print("Movie added to your media library!")
     except KeyboardInterrupt:
         print("\nMovie creation cancelled.")
+        
+def add_game_to_library(media_library):
+    """Handle the process of adding a new video game to the library."""
+    try:
+        title = input("Title: ")
+        release_year = get_required_int("Release year: ")
+        status = get_valid_status()
+        rating = get_rating()
+        dev = get_optional_string("Developer (press Enter to skip): ")
+        publisher = get_optional_string("Publisher (press Enter to skip): ")
+        genre = get_optional_string("Genre (press Enter to skip): ")
+        ESRBrating = get_optional_string("ESRB Rating (press Enter to skip): ")
+        engine = get_optional_string("Engine (press Enter to skip): ")
+        platform = get_optional_string("Platform (press Enter to skip): ")
+        price = get_optional_int("Price (press Enter to skip): ")
+
+        new_game = Game(
+            title=title,
+            release_year=release_year,
+            dev=dev,
+            publisher=publisher,
+            genre=genre,
+            ESRBrating=ESRBrating,
+            engine=engine,
+            platform=platform,
+            price=price
+        )
+
+        new_game.update_rating(rating)
+        new_game.update_status(status)
+
+        media_library.add_item(new_game)
+        print("Video game added to your media library!")
+    except KeyboardInterrupt:
+        print("\nVideo game creation cancelled.")
 
 # ==================== MAIN PROGRAM ====================
 
@@ -148,8 +182,10 @@ while running:
                 add_book_to_library(media_library)
             elif item_choice == "2":
                 add_movie_to_library(media_library)
+            elif item_choice == "3":
+                add_game_to_library(media_library)
             else:
-                print("Video Game option not yet implemented.")
+                print("Invalid option.")
 
         case "2":
             for item in media_library.list_items():
