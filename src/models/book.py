@@ -29,3 +29,19 @@ class Book(MediaItem):
                      "genre":self.genre})
         return book_dict
     
+    @classmethod
+    def from_dict(cls, data):
+        book = cls(
+            title = data.get("tite"),
+            release_year = data.get("release_year"),
+            author = data.get("author"),
+            num_pages = data.get("num_pages"),
+            color = data.get("color"),
+            publisher = data.get("publisher"),
+            genre = data.get("genre")
+            )
+        
+        book.update_rating(data.get("rating", None))
+        book.update_status(data.get("status", "planned"))
+        
+        return book
