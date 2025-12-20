@@ -25,3 +25,22 @@ class Movie(MediaItem):
             f"Screenwriters: {self.screenwriters}"
         )
         
+    def to_dict(self):
+        movie_dict = super().to_dict()
+        movie_dict.update(
+            {
+                "type":"movie",
+                "director":self.director,
+                "cinematographer":self.cinematographer,
+                "producer":self.producer,
+                "genre":self.genre,
+                "runtime":self.runtime,
+                "rtScore":self.rtScore,
+                "screenwriters":self.screenwriters
+            }
+        )
+        return movie_dict
+    
+    @classmethod
+    def from_dict(cls, data):
+        pass
