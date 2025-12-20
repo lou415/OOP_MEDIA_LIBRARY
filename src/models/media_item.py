@@ -38,6 +38,7 @@ class MediaItem:
             self.rating = new_rating
         else:
             raise ValueError("Rating must be between 1 and 5")
+        
     def to_dict(self):
         media_dict = {"title": self.title, 
                       "release_year": self.release_year, 

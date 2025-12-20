@@ -24,3 +24,18 @@ class Game(MediaItem):
             f"Engine: {self.engine}, "
             f"Price: {self.price}"
         )
+        
+    def to_dict(self):
+        game = super().to_dict()
+        game.update(
+            {
+                "Publisher":self.publisher,
+                "Dev":self.dev,
+                "ESRB Rating": self.ESRBrating,
+                "Genre":self.genre,
+                "Platform":self.platform,
+                "Engine":self.engine,
+                "Price":self.price
+            }
+        )
+        return game

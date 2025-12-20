@@ -19,6 +19,7 @@ class Book(MediaItem):
             f"Pages: {self.num_pages}, "
             f"Genre: {self.genre}"
         )
+        
     def to_dict(self):
         book_dict = super().to_dict()
         book_dict.update({"type": "book", 

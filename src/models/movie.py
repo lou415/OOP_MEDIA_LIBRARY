@@ -43,4 +43,19 @@ class Movie(MediaItem):
     
     @classmethod
     def from_dict(cls, data):
-        pass
+        movie = cls(
+            title = data.get("tite"),
+            release_year = data.get("release_year"),
+            genre = data.get("genre"),
+            director = data.get("director"),
+            cinematographer = data.get("cinematographer"),
+            producer = data.get("producer"),
+            runtime = data.get("runtime"),
+            rtScore = data.get("rtScore"),
+            screenwriters = data.get("screenwriters")
+            )
+        
+        movie.update_rating(data.get("rating", None))
+        movie.update_status(data.get("status", "planned"))
+        
+        return movie
