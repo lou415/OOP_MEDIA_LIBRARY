@@ -29,7 +29,7 @@ class Game(MediaItem):
         game_dict = super().to_dict()
         game_dict.update(
             {
-                "type":"video game",
+                "type":"game",
                 "publisher":self.publisher,
                 "dev":self.dev,
                 "ESRBrating": self.ESRBrating,
