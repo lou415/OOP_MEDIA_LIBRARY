@@ -33,7 +33,7 @@ class Book(MediaItem):
     @classmethod
     def from_dict(cls, data):
         book = cls(
-            title = data.get("tite"),
+            title = data.get("title"),
             release_year = data.get("release_year"),
             author = data.get("author"),
             num_pages = data.get("num_pages"),
@@ -42,7 +42,7 @@ class Book(MediaItem):
             genre = data.get("genre")
             )
         
-        book.update_rating(data.get("rating", None))
         book.update_status(data.get("status", "planned"))
+        book.update_rating(data.get("rating", None))
         
         return book

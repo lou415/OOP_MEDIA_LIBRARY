@@ -54,7 +54,7 @@ class Game(MediaItem):
             price = data.get("price"),
         )
         
-        game.update_rating(data.get("rating", None))
         game.update_status(data.get("status", "planned"))
+        game.update_rating(data.get("rating", None))
         
         return game
