@@ -20,7 +20,7 @@ class Game(MediaItem):
             f"Dev: {self.dev}, "
             f"ESRB Rating: {self.ESRBrating}, "
             f"Genre: {self.genre}, "
-            f"Platform: {self.platform}"
+            f"Platform: {self.platform}, "
             f"Engine: {self.engine}, "
             f"Price: {self.price}"
         )
@@ -29,13 +29,14 @@ class Game(MediaItem):
         game_dict = super().to_dict()
         game_dict.update(
             {
-                "Publisher":self.publisher,
-                "Dev":self.dev,
-                "ESRB Rating": self.ESRBrating,
-                "Genre":self.genre,
-                "Platform":self.platform,
-                "Engine":self.engine,
-                "Price":self.price
+                "type":"video game",
+                "publisher":self.publisher,
+                "dev":self.dev,
+                "ESRBrating": self.ESRBrating,
+                "genre":self.genre,
+                "platform":self.platform,
+                "engine":self.engine,
+                "price":self.price
             }
         )
         return game_dict
@@ -48,7 +49,7 @@ class Game(MediaItem):
             dev = data.get("dev"),
             publisher = data.get("publisher"),
             genre = data.get("genre"),
-            ESRBrating = data.get("ERSBrating"),
+            ESRBrating = data.get("ESRBrating"),
             engine = data.get("engine"),
             platform = data.get("platform"),
             price = data.get("price"),
