@@ -158,7 +158,8 @@ def add_game_to_library(media_library):
         print("\nVideo game creation cancelled.")
 
 # ==================== MAIN PROGRAM ====================
-
+from storage import load_library, save_library
+media_library = load_library
 media_library = Library()
 
 running = True
