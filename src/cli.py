@@ -197,5 +197,6 @@ while running:
             pass
 
         case "4":
+            save_library(media_library)
             running = False
             print("*** YOU HAVE EXITED THE PROGRAM ***")
