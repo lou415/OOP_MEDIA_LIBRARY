@@ -16,7 +16,7 @@ TYPE_MAP = {
 def save_library(media_library: Library, filepath: Path = BASE_PATH) -> None:
     filepath.parent.mkdir(parents=True, exist_ok=True)
     
-    items_as_dicts = [item.to_dict for item in media_library.library_list]
+    items_as_dicts = [item.to_dict() for item in media_library.library_list]
     with filepath.open("w", encoding = "utf-8") as f:
         json.dump(items_as_dicts, f, indent=2, ensure_ascii= False)
         
