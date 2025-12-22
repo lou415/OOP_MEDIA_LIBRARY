@@ -160,7 +160,7 @@ def add_game_to_library(media_library):
 # ==================== MAIN PROGRAM ====================
 from storage import load_library, save_library
 media_library = load_library()
-# media_library = Library()
+# media_library = Library
 
 running = True
 while running:
@@ -194,8 +194,19 @@ while running:
                 print(item)
 
         case "3":
-            pass
-
+            prompt = input("Type the name of the item you'd like to search: ").strip()
+            
+            if not prompt:
+                print("Please enter a title to look for: ")
+                continue
+            
+            result = media_library.find_by_title(prompt)
+            if not result:
+                print("No matches were found")
+            else:
+                for item in result:
+                    print(item)
+                
         case "4":
             save_library(media_library)
             running = False
