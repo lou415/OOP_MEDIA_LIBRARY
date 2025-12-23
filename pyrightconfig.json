@@ -1,0 +1,6 @@
+{
+  "extraPaths": ["src"],
+  "venvPath": ".",
+  "pythonVersion": "3.13",
+  "typeCheckingMode": "basic"
+}
